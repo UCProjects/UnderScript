@@ -1,4 +1,9 @@
 {
+  "app": {
+    "~": "UnderScript App",
+    "open": "Get the App",
+    "text": "UnderScript is also a desktop app: sign in once, install plugins in a click, and skip the script manager."
+  },
   "broadcast": "[INFO] Undercards Broadcast Message",
   "chat": {
     "reconnect": "Reconnect",
