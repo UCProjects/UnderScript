@@ -40,7 +40,9 @@
     - Typing the start of a script's name, such as `/under`, also suggests that script's commands, after the commands whose own names match.</extended>
 1. The chat menu no longer blocks ignoring or muting staff who are not moderators, only moderators and yourself
 1. A toast now mentions that UnderScript is also available as the [UnderScript App](https://app.uc.feildmaster.com/), a desktop app with UnderScript built in<extended>
-    - It stays until you close it, and then does not come back. It is never shown inside the App.</extended>
+    - It stays until you close it, and then does not come back.
+    - A Get the App link is also added to the UnderScript section of your menu and of the Community menu, and stays there after the toast is closed.
+    - None of it is shown inside the App.</extended>
 ### Fixes
 1. Fixed the page selector being empty when there are exactly two pages, which happened on the Friendship page and any Decks or Crafting filter with two pages of cards
 1. Fixed links to a player or page on the leaderboard (`?user=` and `?page=`) opening the friendship leaderboard instead of the ranked one
