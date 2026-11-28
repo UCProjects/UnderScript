@@ -8,6 +8,7 @@ Current Hotkeys:
 * Space - end turn
 * Middle Click - end turn
 * Escape - open or close the UnderScript menu
+* Left and Right arrows - previous and next page, or first and last page while holding CTRL (see [Page shortcuts]({{ site.baseurl }}{% link _features/pageShortcuts.md %}))
 
 Hotkeys don't fire while you are typing in a text box. Ending the turn only works on your turn, and each way of ending it can be turned off in the Game settings. Plugins can add their own hotkeys with [plugin.hotkey]({{ site.baseurl }}{% link _api/plugin/hotkey.md %}).
 

@@ -1,5 +1,6 @@
 import eventManager from 'src/utils/eventManager';
 import { hotkeys } from 'src/utils/1.variables';
+import isFormField from 'src/utils/isFormField';
 
 function handle(event) {
   const click = event instanceof MouseEvent;
@@ -18,8 +19,7 @@ eventManager.on(':preload', function always() {
     handle(event, true);
   });
   document.addEventListener('keyup', (event) => {
-    // TODO: possibly doesn't work in firefox
-    if (event.target.tagName === 'INPUT') return; // We don't want to listen while typing in chat (maybe listen for F-keys?)
+    if (isFormField(event.target)) return;
     handle(event);
   });
 });

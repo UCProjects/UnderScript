@@ -4,6 +4,8 @@ import { global, globalSet } from 'src/utils/global';
 import onPage from 'src/utils/onPage';
 import sleep from 'src/utils/sleep';
 import Translation from 'src/structures/constants/translation';
+import Hotkey from 'src/utils/hotkey.class';
+import { hotkeys } from 'src/utils/1.variables';
 
 const disable = settings.register({
   name: Translation.Setting('page.select'),
@@ -68,4 +70,12 @@ eventManager.on(':preload', () => {
   eventManager.on('ShowPage', (page) => {
     select.value = page;
   });
+
+  hotkeys.push(new Hotkey('Page select', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const button = document.getElementById(e.key === 'ArrowLeft' ? 'btnPrevious' : 'btnNext');
+    if (button && !button.disabled) button.click();
+  }, {
+    keys: ['ArrowLeft', 'ArrowRight'],
+  }));
 });

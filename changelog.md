@@ -43,7 +43,9 @@
     - It stays until you close it, and then does not come back.
     - A Get the App link is also added to the UnderScript section of your menu and of the Community menu, and stays there after the toast is closed.
     - None of it is shown inside the App.</extended>
+1. The left and right arrow keys now change pages wherever there is a page selector, and Ctrl with an arrow key goes to the first or last page, like Ctrl clicking the buttons
 ### Fixes
+1. Fixed the "CTRL Click" hint showing on the previous and next page buttons while they are disabled, or when the First/Last Page Shortcut is turned off
 1. Fixed the page selector being empty when there are exactly two pages, which happened on the Friendship page and any Decks or Crafting filter with two pages of cards
 1. Fixed links to a player or page on the leaderboard (`?user=` and `?page=`) opening the friendship leaderboard instead of the ranked one
 1. Fixed text settings that plugins register without a default starting out as `null` instead of an empty string
