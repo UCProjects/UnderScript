@@ -32,6 +32,12 @@ function init() {
   select.value = global('currentPage');
 }
 
+async function initLeaderboard() {
+  await sleep();
+  init();
+  eventManager.emit('Rankings:init');
+}
+
 export default function changePage(page) {
   select.value = page;
   if (typeof page !== 'number') page = parseInt(page, 10);
@@ -60,11 +66,9 @@ eventManager.on(':preload', () => {
   }, { throws: false });
   globalSet('setupLeaderboard', function setupLeaderboard(...args) {
     this.super(...args);
-    sleep().then(() => {
-      init();
-      eventManager.emit('Rankings:init');
-    });
+    initLeaderboard();
   }, { throws: false });
+  if (global('leaderboard', { throws: false })) initLeaderboard();
 
   // Update
   eventManager.on('ShowPage', (page) => {

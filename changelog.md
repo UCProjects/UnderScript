@@ -20,6 +20,7 @@
 1. Fixed previous/next page buttons showing their hover text while they are disabled
 1. The chat menu no longer blocks ignoring or muting staff who are not moderators, only moderators and yourself
 1. Fixed the page selector being empty when there are exactly two pages
+1. Fixed the page selector on the Friendship leaderboard sometimes being empty
 1. Fixed links to a player or page on the leaderboard (`?user=` and `?page=`) opening the friendship leaderboard
 1. Text settings now default to an empty string instead of `null`
 1. A plugin setting's `converter` that throws is now reported as an error, instead of stopping the plugin from registering the setting
