@@ -185,7 +185,7 @@ unconfirmed
 canceled
 : A listener or the game canceled it, the game never sent it, or `chat.send` had nothing it could send.
 
-A reply is matched to a send by text. A message that comes back from you in the same room settles the waiting send with the same text, or the oldest waiting send in that room when none matches. A refusal settles the oldest send still waiting. A message that comes back within a minute of its send being reported `unconfirmed` is recognized by its text. Sends with the same text, and messages dropped silently, can be matched to the wrong send.
+A reply is matched to a send by text. A message that comes back from you in the same room settles the waiting send with the same text, counting emotes that came back as images as the codes that were typed, or the oldest waiting send in that room when none matches. A refusal settles the oldest send still waiting. A message that comes back within a minute of its send being reported `unconfirmed` is recognized by its text. Sends with the same text, and messages dropped silently, can be matched to the wrong send.
 
 ## Examples
 {% highlight javascript %}

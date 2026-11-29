@@ -1,3 +1,6 @@
+import decode from 'src/utils/decode';
+import { typedText } from './emotes';
+
 const TIMEOUT = 5000;
 const CLAIM_TIMEOUT = 30000;
 const LATE_WINDOW = 60000;
@@ -30,6 +33,12 @@ const late: Late[] = [];
 const unsubmitted = new Map<Pending, ReturnType<typeof setTimeout>>();
 let armed: Armed | undefined;
 
+function sameText(sent: string, echo: string): boolean {
+  if (sent === echo) return true;
+  const typed = typedText(echo);
+  return sent === typed || sent === decode(typed);
+}
+
 function sameChannel(first: UnderScriptChatChannel, second: UnderScriptChatChannel): boolean {
   return first.type === second.type && first.id === second.id;
 }
@@ -50,7 +59,7 @@ function takeLate(channel: UnderScriptChatChannel, text: string): boolean {
   const now = Date.now();
   const current = late.filter(({ until }) => until >= now);
   late.splice(0, late.length, ...current);
-  const index = late.findIndex((entry) => sameChannel(entry.channel, channel) && entry.text === text);
+  const index = late.findIndex((entry) => sameChannel(entry.channel, channel) && sameText(entry.text, text));
   if (index === -1) return false;
   late.splice(index, 1);
   return true;
@@ -109,7 +118,7 @@ export function submitted(channel: UnderScriptChatChannel, pending: Pending, tex
 export function echoed(message: UnderScriptChatMessage, selfId: unknown): void {
   if (`${message.author.id}` !== `${selfId}`) return;
   const here = ({ channel }: Armed) => sameChannel(channel, message.channel);
-  const same = queue.find((waiting) => here(waiting) && waiting.text === message.text);
+  const same = queue.find((waiting) => here(waiting) && sameText(waiting.text, message.text));
   if (same) {
     finish(same, { status: 'sent', message });
     return;

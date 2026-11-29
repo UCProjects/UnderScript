@@ -9,11 +9,15 @@ import {
   refused,
   submitted,
 } from '../../src/structures/chat/pending';
+import { syncEmotes } from '../../src/structures/chat/emotes';
 
 const flush = () => new Promise((resolve) => { setImmediate(resolve); });
 const channel = (id, type = 'public') => ({ type, id: `${id}`, room: `chat-${type}-${id}` });
 const message = (where, authorId = 7, text = 'hi') => ({ id: 1, channel: where, author: { id: authorId }, text });
 const notice = { kind: 'error', key: 'chat-spam-protection', args: [3], text: 'Slow down' };
+const tpose = '<img class="chat-emote" src="images/emotes/T_Pose.png" />';
+
+syncEmotes(JSON.stringify([{ code: ':tpose:', id: 20, name: 'T Pose', image: 'T_Pose', ucpCost: 35 }]));
 
 describe('pending chat sends', () => {
   let clock;
@@ -205,6 +209,36 @@ describe('pending chat sends', () => {
       expect(second.status).to.equal(undefined);
     });
 
+    it('reads emotes that came back as images as the codes that were typed', async () => {
+      const room = channel(1);
+      const first = track(room, 'plain');
+      const second = track(room, ':tpose: x');
+      echoed(message(room, 7, `${tpose} x`), 7);
+      await flush();
+      expect(first.status).to.equal(undefined);
+      expect(second.status).to.equal('sent');
+    });
+
+    it('leaves an image it does not know as it is', async () => {
+      const room = channel(1);
+      const first = track(room, 'plain');
+      const second = track(room, ':unknown:');
+      echoed(message(room, 7, '<img class="chat-emote" src="images/emotes/Unknown.png" />'), 7);
+      await flush();
+      expect(first.status).to.equal('sent');
+      expect(second.status).to.equal(undefined);
+    });
+
+    it('reads text that came back escaped as the text that was typed', async () => {
+      const room = channel(1);
+      const first = track(room, 'plain');
+      const second = track(room, 'a <b> & "c"');
+      echoed(message(room, 7, 'a &lt;b&gt; &amp; &quot;c&quot;'), 7);
+      await flush();
+      expect(first.status).to.equal(undefined);
+      expect(second.status).to.equal('sent');
+    });
+
     it('does not use a send to another room', async () => {
       const first = track(channel(1), 'a');
       const second = track(channel(2), 'a');
@@ -228,6 +262,16 @@ describe('pending chat sends', () => {
       echoed(message(room, 7, 'two'), 7);
       await flush();
       expect(second.status).to.equal('sent');
+    });
+
+    it('is recognized when its emotes came back as images', async () => {
+      const room = channel(1);
+      track(room, ':tpose:');
+      clock.tick(5000);
+      const second = track(room, 'two');
+      echoed(message(room, 7, tpose), 7);
+      await flush();
+      expect(second.status).to.equal(undefined);
     });
 
     it('is only recognized once', async () => {

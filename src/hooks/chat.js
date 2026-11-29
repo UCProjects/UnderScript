@@ -18,6 +18,7 @@ import { setSelfOnline, syncFriends, syncSelf } from 'src/structures/chat/user';
 import { eventOf, parseNotice } from 'src/structures/chat/notice';
 import parseDeletion, { recordDeletion } from 'src/structures/chat/deletion';
 import { emitSend } from 'src/structures/chat/outgoing';
+import { syncEmotes } from 'src/structures/chat/emotes';
 import {
   claim,
   echoed,
@@ -133,6 +134,7 @@ function bind(socketChat) {
     if (action === 'getSelfInfos') {
       syncSelf(data.me);
       syncFriends(data.friends);
+      syncEmotes(data.emotes);
     }
 
     eventManager.emit('preChatMessage', data);

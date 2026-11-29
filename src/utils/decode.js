@@ -1,3 +1,9 @@
+/**
+ * @param {string} string
+ * @returns {string}
+ */
 export default function decode(string) {
-  return $('<textarea>').html(string).val();
+  const area = document.createElement('textarea');
+  area.innerHTML = string;
+  return area.value;
 }
