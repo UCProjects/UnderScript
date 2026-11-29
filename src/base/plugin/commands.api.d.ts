@@ -6,7 +6,6 @@ type UnderScriptCommandOptions = {
   command: string;
   description?: UnderScriptCommandText;
   usage?: UnderScriptCommandText;
-  icon?: string;
   enabled?(): boolean;
   handler?: UnderScriptCommandHandler;
 };

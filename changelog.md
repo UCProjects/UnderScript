@@ -1,123 +1,62 @@
 # UnderScript Changelog
 
-
 ## Unreleased
 ### Features
-1. Claiming a quest no longer reloads the Quests page, the same way the Friendship page claims rewards<extended>
-    - A toast shows the reward, and the Claim and replace-quest buttons are removed, like the game does.
-    - If the claim fails, the page falls back to the normal form submit. There is a setting to turn it off.
-    - The Completed Quests block has a Claim All button.</extended>
-1. Smart Disenchant now lists every card you can disenchant, so you can choose exactly which cards and copies to disenchant<extended>
-    - Cards are grouped as Normal and Shiny, then by rarity, then by card. A group's box selects everything inside it.
-    - The Prioritize Normal and Prioritize Shiny buttons select what they would have disenchanted, and you can adjust the selection before confirming.
-    - Clicking the empty space beside a group's list closes that group, so you do not have to scroll back up to its arrow.
-    - An Auto button selects what the game's Disenchant Auto would disenchant, so you can check or change it first.
-    - Disenchanting shows its progress, can be stopped, and waits and carries on when the game rate limits the requests.</extended>
-1. Smart Disenchant is now turned on by default, and the "Enable at own risk" note is gone from its setting
-1. Added an optional "GitHub token" setting under Updates, for when update checks fail because GitHub's request limit was reached<extended>
-    - A token with no permissions is enough. It is only sent to api.github.com, is not included when exporting settings, and a rejected token falls back to checking without one.
-    - A toast now points to the setting when the limit is what stopped an update check.</extended>
-1. In the [UnderScript App](https://discord.gg/9KPj9XcMY9), chat now stays connected: it reconnects after any unexpected disconnect, keeps retrying with a growing delay instead of giving up, and reconnects as soon as the network is back<extended>
-    - If the connection keeps dropping within seconds of connecting, it waits a minute between attempts so it does not fight another client for the socket.</extended>
-1. When another session of your account takes over chat, this one no longer reconnects on its own and takes it back, which made two sessions kick each other in a loop<extended>
-    - A toast tells you chat was opened elsewhere and has a Reconnect button. Switching back to the tab, or sending a message, still reconnects as before.
-    - Plugins can listen for it with `plugin.chat.on('replaced', ...)`.</extended>
-1. Chat history now survives page loads: the last 50 public messages of each room are still there when you go to another page, even after a break<extended>
-    - UnderScript keeps its own copy of the history and puts it back when a page loads. There is a setting to turn it off.</extended>
-1. The Friendship page now has the dimmed filter icons too, and hides the filter checkboxes when the setting for that is on Always
-1. Clicking or right clicking a user in chat now opens a profile card with their avatar and level, and their division with their Elo over the icon for Master and above, above the same options as before, and a Spectate option for users who are in a game<extended>
-    - Message and Mute show only for moderators, and Ignore and Mute are hidden, instead of greyed out, for yourself and for moderators.
-    - Holding Ctrl while right clicking still shows the browser menu, and Ctrl+click still opens the game's profile, which is also one option away in the card.
-    - "Disable Chat Context (right click)" turns the right click card off, and "Open the profile card on click" in the Chat settings turns the click card off.
-    - The Note button keeps a note about a user on your computer. Hover it to read the note, click it to edit, and Ctrl+Enter, or clicking away, saves. Escape drops the change.</extended>
-1. The community plugins list now shows when each plugin was last updated<extended>
-    - The date is looked up once a day and only shown while it belongs to the plugin's latest version, so a brand new version has no date until the next lookup.
-    - The buttons that hide plugins by status now remember your choice, also after you reload the page.</extended>
+1. Claiming a quest no longer reloads the Quests page
+1. Smart Disenchant now lists every card you can disenchant, so you can choose exactly which cards and copies to disenchant
+1. Added an optional "GitHub token" setting under Updates, for when update checks fail because GitHub's request limit was reached
+1. Chat history now survives page loads
+1. The Friendship page now has dimmed filter icons
+1. Clicking or right clicking a user in chat now opens a profile card
+1. The community plugins list now shows when each plugin was last updated
 1. Added a Leaderboard+ link to the Leaderboards menu in the footer
-1. The Card Editor link is back in the footer, in the Community menu next to the Wiki
-1. Chat command suggestions now show where each command comes from, on the right of the suggestion<extended>
-    - When two scripts have a command with the same name, picking it completes to `owner:command`, and typing `/owner:command` runs only that one. The owner is the script's name, with dashes instead of spaces.
-    - Typing the start of a script's name, such as `/under`, also suggests that script's commands, after the commands whose own names match.</extended>
-1. The chat menu no longer blocks ignoring or muting staff who are not moderators, only moderators and yourself
-1. A toast now mentions that UnderScript is also available as the [UnderScript App](https://app.uc.feildmaster.com/), a desktop app with UnderScript built in<extended>
-    - It stays until you close it, and then does not come back.
-    - A Get the App link is also added to the UnderScript section of your menu and of the Community menu, and stays there after the toast is closed.
-    - None of it is shown inside the App.</extended>
-1. The left and right arrow keys now change pages wherever there is a page selector, and Ctrl with an arrow key goes to the first or last page, like Ctrl clicking the buttons
+1. A toast now mentions that UnderScript is also available with the [UnderScript App](https://app.uc.feildmaster.com/), a desktop app with UnderScript built in
+1. The left and right arrow keys now navigate pages, and Ctrl+arrow key goes to the first or last page
 ### Fixes
-1. Fixed the "CTRL Click" hint showing on the previous and next page buttons while they are disabled, or when the First/Last Page Shortcut is turned off
-1. Fixed the page selector being empty when there are exactly two pages, which happened on the Friendship page and any Decks or Crafting filter with two pages of cards
-1. Fixed links to a player or page on the leaderboard (`?user=` and `?page=`) opening the friendship leaderboard instead of the ranked one
-1. Fixed text settings that plugins register without a default starting out as `null` instead of an empty string
-1. A plugin setting's `converter` that throws is now reported as an error from that plugin and the stored value is kept, instead of stopping the plugin from registering the setting
-1. A plugin setting's `onChange` that throws is now reported as an error from that plugin, and the setting's change events still run
-1. Fixed card names with colored text, like The Tropical, showing their HTML in the battle log
-### Plugins
-1. New `underscript.constants.soul` with the souls (`KINDNESS`, `DETERMINATION`, `PATIENCE`, `BRAVERY`, `JUSTICE`, `PERSEVERANCE`, `INTEGRITY` and `MONSTER`, which players can't play, see `soul.playable`), and `underscript.constants.getSoul` and `isSoul`
-1. `underscript.item`, `priority` and `rarity` moved to `underscript.constants.item`, `priority` and `rarity`, so the named values live together instead of taking top level names. The old names still work, and log a deprecation warning the first time they are used
-1. The constants (`underscript.constants.item`, `priority`, `rarity` and `soul`) now turn into their text when put in JSON, instead of an empty object
-1. New `Card:Statuses` event, fired when a card in a game gains, loses or changes a status, with the card, its element and the `added`, `removed` and `changed` statuses
-1. New `plugin.decks` for decks: `decks.current()`, `decks.storage.list(soul)`, `decks.storage.get(soul, slot)` and `decks.on('changed', ...)`<extended>
-    - `decks.current()` gives the player's deck for each soul from any page, as `{ soul, cards, artifacts }`. On the Decks page it reads the page, anywhere else it asks the server.
-    - `decks.storage.list()` lists the decks saved in UnderScript's deck storage as objects with `soul`, `index`, `cards`, `artifacts`, `name` and `description`. `name` and `description` can be assigned.
-    - `deck.meta` keeps a plugin's own data on a saved deck: `get`, `set` and `remove` for your own keys, and `all()` and `of(plugin)` to read other plugins'. It is stored apart from the decks, so it cannot disturb scripts that read the saved decks, and it is deleted when the player erases the deck.
-    - `decks.addCard`, `removeCard`, `addArtifact`, `clearArtifacts` and `clear` change the deck for a soul from any page, `decks.load(soul, { cards, artifacts })` sets it to exactly what you give it, and `decks.storage.save(soul, slot)` saves it to a deck storage slot. A saved deck has `load()`, `remove()` and `export()`, which gives a deck code like the game's with the name, description and meta added, and `export({ shiny: true })` also lists which cards are shiny. `decks.storage.import(code, { slot, meta })` saves a deck code into deck storage, into the given slot or the first empty one (which can be past the storage buttons the player sees, and logs a warning then), and restores the name, description and meta from the code. They run one at a time, reject with the server's message when it refuses, and keep the Decks page up to date.
-    - `changed` fires when the player's deck changes and the server accepts it, whether it came from the Decks page or from these methods.</extended>
-1. Fixed an event emitter's `cancelable`, `canceled`, `singleton` and `async` chains (the deprecated way of passing emit options) leaking into a later `emit`, when they were used but never emitted<extended>
-    - Each chain now carries its own options, so `emitter.cancelable.emit(...)` behaves as before, and a lone `emitter.async` no longer changes the next emit by anyone. Pass the options to `emit` instead, as `emit({ async: true }, ...)`. Using one now logs a deprecation warning, once per option (and once per plugin for `plugin.events.emit`).</extended>
-1. New `plugin.packs` to buy and open packs from any page: `packs.buy(count, { type, gold })`, `packs.open(count, type)`, `packs.on('bought' | 'opened' | 'rejected', ...)`<extended>
-    - A buy or an opening always shows a toast with a Stop button while it runs, and a buy says which currency it is paying with. A `bought` or `opened` listener can cancel the event to show the result itself.
-    - The server stops a run when it refuses, and a rate limit makes it wait and carry on. A pack that answers after the run gave up on it is reported on its own, with `late: true`.
-    - The Packs page buys and opens many packs through it (Ctrl and Alt click to buy, Shift click to open all), so those show the same Stop toast and results. A single click still goes through the game. `underscript.buyPacks()`, `openPacks()` and `openingPacks()` are deprecated, use `plugin.packs` instead.</extended>
+1. Fixed an event emitter's `cancelable`, `canceled`, `singleton` and `async` chains (the deprecated way of passing emit options) leaking into a later `emit`, when they were used but never emitted
+1. Constants now serialize into JSON text instead of `[object]`
+1. Improved chat reconnect code
+1. The Card Editor link is back in the footer, in the Community menu next to the Wiki
+1. Fixed previous/next page buttons showing their hover text while they are disabled
+1. The chat menu no longer blocks ignoring or muting staff who are not moderators, only moderators and yourself
+1. Fixed the page selector being empty when there are exactly two pages
+1. Fixed links to a player or page on the leaderboard (`?user=` and `?page=`) opening the friendship leaderboard
+1. Text settings now default to an empty string instead of `null`
+1. A plugin setting's `converter` that throws is now reported as an error, instead of stopping the plugin from registering the setting
+1. A plugin setting's `onChange` that throws is now reported as an error
+1. Fixed card names with colored text showing their HTML in the battle log
 1. Fixed Alt-click on a buy pack button doing nothing when you could not afford all 10 packs, it now buys as many as you can afford, up to 10
-1. Added `plugin.chat.open(target)` to open a chat window, or a private chat with a user. A channel has `open()` too, and `isOpen` tells you whether its window is open. `plugin.chat.channel()` and `send()` take a user, for the private chat with them
-1. `plugin.events.on` now returns `plugin.events`, like `once`, `until` and `off`, so calls can be chained
-1. Added `plugin.isActive`, which is `false` only when the player has switched your plugin off, so a plugin can skip its own regular work then
-1. The plugin names `UnderScript` and `Undercards` are now reserved, in any letter case, so a plugin can't pass for UnderScript itself
-1. New `plugin.commands.register({ command, description, usage, icon, enabled, handler })` for adding chat commands<extended>
-    - Commands are listed in the chat suggestions under your plugin's name, with the icon in front. `register` returns a handle, and its `remove()` takes the command away again.
-    - The handler gets `{ channel, command, text, output }`. Set `this.canceled = true` to send nothing, or assign `output` to send something else.
-    - If two plugins have a command with the same name, picking one completes to `/plugin-name:command`, and typing that runs only that plugin's command.
-    - Errors in your handler or `enabled` are logged under your plugin's name. No setting is made for your commands, so use `plugin.settings()` and `enabled` if players should be able to switch one off.</extended>
-1. New `plugin.chat` for chat: `chat.on('message' | 'history' | 'connected' | 'disconnected' | 'reconnected' | 'replaced', ...)`, `chat.connected`, `chat.replaced`, `chat.reconnect()` and `chat.send(channel, text)`. `underscript.chat` exposes just the read-only `connected`, `replaced` and `channels`<extended>
-    - Messages arrive already parsed: `message.text`, `message.author` (`name`, `avatar`, `division`, `groups`, `isMod`), `message.channel`, `emote`, `rainbow` and `deleted`, with the original data on `message.raw`. The existing `Chat:*` events and their raw data are unchanged.
-    - `message.channel` has `type`, `id`, `room`, `name` (the room's key, such as `chat-roleplay`) and `open` (whether its window is open right now).
-    - `message` fires for each public or private message, and `history` fires when a chat window is first filled in, with `{ channel, messages }`.
-    - `notice` fires for the server's system lines (info, announcements and broadcasts) and `rejected` for the errors it sends back, and for the refusals it words as plain lines such as the spam protection one, both as `{ kind, key, args, text, raw }`, with `text` already translated.
-    - `send` fires when the player presses Enter in a chat window, as `{ channel, text }`. Set `this.canceled = true` to send nothing, or assign `text` to change what is sent. It does not fire for `chat.send`.
-    - A message's `author` is one live user per player: the same object every time, updated by each new message from them. `message.raw.user` keeps what that message arrived with.
-    - `chat.friends` lists your friends as users. `chat.self` is your own user, known as soon as chat connects, and `chat.user(who)` finds a user by id or name. Users also carry `isFriend`, `isOnline` (friends only) and `gameId`, which follow your friends list.
-    - `chat.channel(name)` finds a channel by its room (`chat-public-5`), the game's name for it (`chat-roleplay` or `roleplay`) or a public room's id (`5`), and `channel.send(text)` sends to it, so a plugin can keep a channel and use it later. You get the same channel object every time, and a message's `channel` can send too: `message.channel.send('hi')`. `chat.send` takes the same names.
-    - `send` also has a `result` promise that says what became of the message: `sent` with the `message` that came back, `rejected` with the server's `notice`, `unconfirmed` when nothing came back within five seconds or the connection dropped, or `canceled`. `chat.send` returns the same kind of promise. Replies are matched by the message's text when it comes back unchanged, and by order otherwise, since the chat has no message ids to match them with.
-    - `command` fires for a `/command`, as `{ channel, command, text, output }`. Set `this.canceled = true` to stop it, or assign `output` to send that instead.
-    - `deleted` fires with `{ userId }` when a moderator removes all of a user's public messages.
-    - `chat.channels` (also on `underscript.chat`) lists the chat windows that are open right now, and `focus` and `blur` fire with the channel when the player clicks into or leaves a chat's text box.
-    - `preMessage` fires first, before the game has shown or stored the message. Set `this.canceled = true` in your listener to stop it, and check `this.canceled` to see whether something before you already did.
-    - `message.display(text)` changes what is shown for a message, as plain text (or HTML with `{ html: true }`), without touching the message itself, and `message.restore()` puts the original back. A message in a chat window that is closed has no `message.element` yet, so apply it again from the `history` event.
-    - An error in one of your listeners is logged under your plugin's name, with the event and its arguments.</extended>
-1. New `plugin.craft` for crafting from any page: `craft.craft(id, { shiny })`, `craft.disenchant(id, { shiny })` and `craft.autoDisenchant()` return promises, and `craft.on('crafted' | 'disenchanted' | 'smartDisenchanted' | 'autoDisenchanted' | 'rejected', ...)` listens<extended>
-    - The methods work on any page, one request at a time, and reject with the server's message when it refuses. On the Crafting page they also update the cards and dust shown there. They do not show the game's dialog.
-    - `crafted` and `disenchanted` fire for one card as `{ id, name, dust, shiny }`, whether it came from the page's buttons or your plugin. Ctrl-click craft fires `crafted` for each copy it crafts.
-    - Smart Disenchant fires a single `smartDisenchanted` when it finishes or is stopped, as `{ cards, dust, gained, stopped }`, listing every card it disenchanted and how many of each.
-    - `autoDisenchanted` has the cards the server changed and how many of each you own afterwards. `rejected` has `{ action, message, status }` with the message already translated.
-    - `craft.dust` (also on `underscript.craft`) is the dust UnderScript last saw you have, or `undefined` before it has seen any. It reads the Crafting page when you are on it, and otherwise the result of the last craft, disenchant or auto, which carries over to the next page in the same tab for half an hour, so it can be out of date.
-    - The existing `craftcard`, `crafterrror` and `Craft:*` events are unchanged.</extended>
+1. Elements with a `data-us-note` attribute show a tooltip when hovered, or the text in `data-us-note-fallback` when it is not translated
+### Plugins
+1. Added `underscript.constants.soul`, and `underscript.constants.` `getSoul` and `isSoul`
+1. `underscript.` `item`, `priority` and `rarity` moved to `underscript.constants.` `item`, `priority` and `rarity`
+1. Added `Card:Statuses` event, fired when a card in a game gains, loses or changes a status
+1. Added `plugin.decks` for plugin deck management<extended>
+    - `decks.current()` gives the player's deck for each soul
+    - `decks.storage.list()` lists the decks saved in UnderScript's deck storage
+    - `deck.meta` allows reading/writing deck metadata
+    - The `changed` event fires when the player's deck changes and the server accepts it, whether it came from the Decks page or from these methods.</extended>
+1. Added `plugin.packs` to buy and open packs from any page
+1. Fixed `plugin.events.on` not returning `plugin.events`
+1. Added `plugin.isActive`
+1. Added `plugin.chat` for in-game chat<extended>
+    - Messages arrive already parsed, with their author and channel. `message.display(text)` changes what is shown without touching the message.
+    - Events for messages, history, notices, rejections, sending, commands, focus and the connection. `preMessage`, `send` and `command` can be canceled.
+    - `chat.send(channel, text)` and `channel.send(text)` return a promise that says whether the message was sent, rejected or never confirmed.
+    - `chat.user(who)`, `chat.channel(name)`, `chat.self` and `chat.friends` find users and channels, and give the same object every time.
+    - `chat.commands.register()` adds chat commands, listed in the suggestions under your plugin's name.</extended>
+1. Added `plugin.craft` for crafting from any page<extended>
+    - These methods do not show the game's dialog.
+    - Smart Disenchant fires a single `smartDisenchanted` event when it finishes or is stopped, listing every card it disenchanted and how many of each.
+    - `autoDisenchanted` has the cards the server changed and how many of each the player owns afterwards.
+    - `craft.dust` (also on `underscript.craft`) is the dust UnderScript last saw the player have, or `undefined` before it has seen any.</extended>
 1. `events.emit` now (optionally) takes "emit options" as its first argument: `events.emit({ cancelable: true, async: true }, 'event', data)`<extended>
-    - This works on `plugin.events` and `underscript.utils.eventEmitter()`. The options are `cancelable`, `canceled`, `singleton` and `async`.</extended>
-1. `plugin.settings().add()` now throws an error when the setting's `type` isn't one that exists, instead of quietly returning `undefined`<extended>
-    - The error names the setting and the type, so a typo like `type: 'slidr'` is easy to find. Its type definition no longer includes `undefined`, so you can use the returned setting without checking it first.</extended>
-1. `plugin.events.off()` now returns the plugin's events object, as its type definition already said, so `events.off(...).compound(...)` works
-1. `plugin.toast()` now logs a warning, once per plugin, when a button uses `onclick`. Use `onClick` instead; `onclick` still works for now
-1. Added `underscript.utils.LazyStore(function)`, which holds the result of a function and only runs it the first time it is read. `reset()` makes the next read run it again
-1. In the type definitions, `plugin.settings().add({ options })` is now a select, and its value is typed as the options you passed<extended>
-    - `options: ['Complete', 'Partial']` gives a setting whose `value()` is `'Complete' | 'Partial'`. For `[label, value]` options it is the values, and numbers are typed as strings because that is how they are stored.
-    - Passing another `type` alongside `options`, or an explicit type like `add<string>(...)`, behaves as before.
-    - `transform` now receives the stored value and sets the type of `value()`, `onChange` and `on`. `default`, `converter` and `set()` use the stored value, not the transformed one.</extended>
-1. Select settings accept an option as text, a `[text, value]` pair, a `{ label, value }` object or a function that returns one of those<extended>
-    - An option without a value now uses its text as the value in every kind of setting, so the stored value does not change with the player's language. This also applies to the items of a `list` setting.
-    - In the type definitions, the value of an object option is `value` (or `val`) when it has one, and its `label` (or `text`) when it does not.</extended>
-1. Elements with a `data-us-note` attribute show a tooltip when hovered, with the translation of the key in the attribute, or the text in `data-us-note-fallback` when it is not translated (before translations have loaded, for example)
-1. `underscript.lib.axios` is deprecated and logs a warning the first time it is used, because UnderScript no longer uses axios itself. Use `fetch` instead
+    - The options are `cancelable`, `canceled`, `singleton` and `async`.</extended>
+1. `plugin.settings().add()` now throws an error when the setting's `type` isn't one that exists
+1. `plugin.events.off()` now returns the plugin's events object, as its type definition already said
+1. Added `underscript.utils.LazyStore(function)`, which holds the result of a function and only runs it the first time it is read. Use `reset()` to have it re-run it
+1. Select settings accept an option as text, a `[text, value]` pair, a `{ label, value }` object or a function that returns one of those
+1. `underscript.lib.axios` is deprecated and logs a warning the first time it is used. Use `fetch` instead
 
 ## Version 0.65.1 (2026-10-10)
 1. Fixed the Craftable cards notice on the Crafting page showing no text

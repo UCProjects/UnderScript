@@ -22,9 +22,6 @@ description: `string`
 usage: `string`
 : Shown once the name is typed, such as `<sides>`
 
-icon: `string`
-: The address of a small image shown in front of the name in the suggestions
-
 enabled: `function`
 : Return `false` to hide the command and turn it off for now. It runs every time suggestions are built. If it throws, the command is turned off and the error is logged once.
 

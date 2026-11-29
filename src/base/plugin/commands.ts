@@ -25,7 +25,7 @@ export default function commands(plugin: UnderScriptPlugin): Readonly<UnderScrip
   const obj: UnderScriptCommands = {
     register(options) {
       if (typeof options !== 'object' || options === null) throw new Error('Command options must be provided');
-      const { command, description, usage, icon, enabled, handler } = options;
+      const { command, description, usage, enabled, handler } = options;
       if (typeof command !== 'string' || !NAME.test(command)) {
         throw new Error('Command names can only contain letters, numbers, - and _');
       }
@@ -41,7 +41,6 @@ export default function commands(plugin: UnderScriptPlugin): Readonly<UnderScrip
         owner: plugin.name,
         description,
         usage,
-        icon,
         enabled: () => {
           if (!plugin.isActive) return false;
           if (!enabled) return true;

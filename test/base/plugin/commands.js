@@ -49,7 +49,7 @@ describe('plugin commands', () => {
       const entry = find('plugroll', name);
       expect(entry.description).to.equal('Rolls a die');
       expect(entry.usage).to.equal('<sides>');
-      expect(entry.icon).to.equal('/images/die.png');
+      expect(entry.icon).to.equal(undefined);
       expect(entry.qualified).to.equal(`${name.replace(/ /g, '-')}:plugroll`);
     });
 
@@ -110,8 +110,6 @@ describe('plugin commands', () => {
         .to.throw('Command enabled must be a function');
       expect(() => plugin.chat.commands.register({ command: 'plugtype', handler: 'run' }))
         .to.throw('Command handler must be a function');
-      expect(() => plugin.chat.commands.register({ command: 'plugtype', icon: '' }))
-        .to.throw('Command icon must be an image address');
     });
 
     it('takes text that is made when it is shown, such as a translation', () => {
@@ -124,7 +122,7 @@ describe('plugin commands', () => {
 
     it('does not keep a command that failed to register', () => {
       const { name, plugin } = setup();
-      expect(() => plugin.chat.commands.register({ command: 'plugfailed', icon: 5 })).to.throw();
+      expect(() => plugin.chat.commands.register({ command: 'plugfailed', description: 5 })).to.throw();
       expect(find('plugfailed', name)).to.equal(undefined);
       expect(() => plugin.chat.commands.register({ command: 'plugfailed' })).to.not.throw();
     });

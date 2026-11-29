@@ -200,7 +200,6 @@ commands.register({
   command: 'roll2',
   description: 'Rolls a die',
   usage: '<sides>',
-  icon: '/images/die.png',
   enabled: () => true,
   handler(command) {
     command.command satisfies string;
@@ -220,6 +219,8 @@ commands.register({ command: 5 });
 commands.register({ command: 'bad', enabled: false });
 // @ts-expect-error the handler is a function
 commands.register({ command: 'bad', handler: 'run' });
+// @ts-expect-error icons are not supported yet
+commands.register({ command: 'bad', icon: '/images/die.png' });
 // @ts-expect-error a plugin cannot choose the owner
 commands.register({ command: 'bad', owner: 'UnderScript' });
 // @ts-expect-error no setting is made for plugin commands
