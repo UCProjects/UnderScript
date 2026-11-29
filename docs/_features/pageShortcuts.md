@@ -2,6 +2,7 @@
 title: Page shortcuts
 date: 2020-08-31
 version: 0.40.0
+updated: next
 ---
 
 Get around long lists faster, on every page that has pages.
