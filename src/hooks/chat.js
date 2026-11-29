@@ -4,6 +4,7 @@ import { debug } from 'src/utils/debug';
 import { rawChat } from 'src/utils/debugFlags';
 import { global, globalSet } from 'src/utils/global';
 import VarStore from 'src/utils/VarStore';
+import * as settings from 'src/utils/settings/index';
 import Counter from 'src/utils/Counter';
 import { attach } from 'src/utils/autocomplete';
 import { toast as Toast } from 'src/utils/2.toasts';
@@ -34,6 +35,12 @@ import {
   isSessionReplaced,
 } from 'src/utils/chatReconnect';
 import { isActive, updateIfActive } from './session';
+
+const keepSpaces = settings.register({
+  name: Translation.Setting('chat.trim'),
+  key: 'underscript.disable.chat.trim',
+  page: 'Chat',
+});
 
 const reconnectAttempts = new Counter();
 const policy = createPolicy(isApp, SOCKET_SCRIPT_CLOSED);
@@ -235,9 +242,14 @@ function manualReconnect() {
 }
 
 function sendWrapper(type) {
-  return function wrapper(...args) {
+  return function wrapper(text, ...rest) {
+    const args = [typeof text === 'string' && !keepSpaces.value() ? text.trim() : text, ...rest];
     const channel = channelFromRoom(`chat-${type}-${args[1]}`);
     const pending = channel && claim(channel);
+    if (args[0] === '') {
+      pending?.settle({ status: 'canceled' });
+      return;
+    }
     const send = () => {
       if (channel) submitted(channel, pending, args[0]);
       this.super(...args);

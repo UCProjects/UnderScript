@@ -12,6 +12,7 @@
 1. Added a Leaderboard+ link to the Leaderboards menu in the footer
 1. A toast now mentions that UnderScript is also available with the [UnderScript App](https://app.uc.feildmaster.com/), a desktop app with UnderScript built in
 1. The left and right arrow keys now navigate pages, and Ctrl+arrow key goes to the first or last page
+1. Spaces at the start and end of chat messages are now removed before sending. This can be turned off in the Chat settings
 ### Fixes
 1. Fixed an event emitter's `cancelable`, `canceled`, `singleton` and `async` chains (the deprecated way of passing emit options) leaking into a later `emit`, when they were used but never emitted
 1. Constants now serialize into JSON text instead of `[object]`

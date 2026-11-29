@@ -31,7 +31,7 @@ open(*target*)
 : Open a chat window. `target` is a [channel](#channel), anything `chat.channel` takes. Returns the [channel](#channel), or `undefined` when `chat.channel` finds none for `target`, or chat is not available. A window that is already open stays as it is.
 
 send(*target*, *text*)
-: Send a message. `target` is a [channel](#channel), or anything `chat.channel` takes. Returns a [send result](#send-result) promise. It does not fire `send`. You can send to a room whether or not its window is open.
+: Send a message. `target` is a [channel](#channel), or anything `chat.channel` takes. Returns a [send result](#send-result) promise. It does not fire `send`. You can send to a room whether or not its window is open. Spaces at the start and end of `text` are removed unless the player turned that off.
 
 ## Properties
 connected: `boolean`
@@ -183,7 +183,7 @@ unconfirmed
 : Nothing came back within five seconds, or the connection dropped first, or the message was still waiting to go out after thirty seconds, for example while chat reconnects. The server may have dropped it without saying so, or it may still arrive. Some commands the server handles itself never come back as a message.
 
 canceled
-: A listener or the game canceled it, the game never sent it, or `chat.send` had nothing it could send.
+: A listener or the game canceled it, the game never sent it, `chat.send` had nothing it could send, or the message was only spaces.
 
 A reply is matched to a send by text. A message that comes back from you in the same room settles the waiting send with the same text, counting emotes that came back as images as the codes that were typed, or the oldest waiting send in that room when none matches. A refusal settles the oldest send still waiting. A message that comes back within a minute of its send being reported `unconfirmed` is recognized by its text. Sends with the same text, and messages dropped silently, can be matched to the wrong send.
 
