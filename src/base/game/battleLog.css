@@ -64,22 +64,6 @@
     }
   }
 
-  &.minimized {
-    #log,
-    .grip.bottom,
-    .grip.corner {
-      display: none;
-    }
-
-    .grip.left {
-      bottom: 0;
-    }
-
-    .handle {
-      border-bottom: 0;
-    }
-  }
-
   #log {
     display: flex;
     flex-direction: column-reverse;
@@ -104,6 +88,22 @@
         right: 0;
         bottom: -1px;
       }
+    }
+  }
+
+  &.minimized {
+    #log,
+    .grip.bottom,
+    .grip.corner {
+      display: none;
+    }
+
+    .grip.left {
+      bottom: 0;
+    }
+
+    .handle {
+      border-bottom: 0;
     }
   }
 

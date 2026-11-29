@@ -3,10 +3,10 @@
   inset: auto;
   margin: 0;
   padding: 0;
-  border: 2px solid #fff;
+  border: 2px solid #FFF;
   border-radius: 6px;
   background: #000;
-  color: #fff;
+  color: #FFF;
   overflow: hidden;
 
   &[hidden] {
@@ -62,7 +62,7 @@
 }
 
 .us-profile-level {
-  color: #4da3ff;
+  color: #4DA3FF;
   font-size: 1.1em;
 }
 
@@ -98,6 +98,15 @@
   flex-direction: column;
 }
 
+.us-profile-mute {
+  display: flex;
+  align-items: center;
+
+  > button {
+    flex: 1;
+  }
+}
+
 .us-profile-button {
   border-top: 1px solid #333;
 
@@ -117,7 +126,7 @@
     &:hover,
     &:focus-visible {
       background: #036;
-      color: #f2f2f2;
+      color: #F2F2F2;
     }
   }
 
@@ -135,15 +144,6 @@
   top: 0;
 }
 
-.us-profile-mute {
-  display: flex;
-  align-items: center;
-
-  > button {
-    flex: 1;
-  }
-}
-
 .us-profile-note-field {
   display: block;
   box-sizing: border-box;
@@ -152,7 +152,7 @@
   padding: 4px;
   border: 1px solid #555;
   background: #111;
-  color: #fff;
+  color: #FFF;
   font: inherit;
   resize: vertical;
 }
