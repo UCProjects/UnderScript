@@ -41,12 +41,12 @@ describe('built-in commands', () => {
     });
 
     it('can register commands', () => {
-      expect(underscript.commands.register).to.be.a('function');
-      expect(undercards.commands.register).to.be.a('function');
+      expect(underscript.chat.commands.register).to.be.a('function');
+      expect(undercards.chat.commands.register).to.be.a('function');
     });
 
     it('list their commands under their own names', () => {
-      const handle = undercards.commands.register({ command: 'internalowner' });
+      const handle = undercards.chat.commands.register({ command: 'internalowner' });
       const entry = list().find(({ command }) => command === 'internalowner');
       expect(entry.owner).to.equal('Undercards');
       expect(entry.qualified).to.equal('Undercards:internalowner');

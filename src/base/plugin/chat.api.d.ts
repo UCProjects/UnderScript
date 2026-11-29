@@ -1,3 +1,7 @@
+type UnderScriptPluginChat = UnderScriptChat & {
+  readonly commands: Readonly<UnderScriptCommands>;
+};
+
 interface UnderScriptPlugin {
-  readonly chat: Readonly<UnderScriptChat>;
+  readonly chat: Readonly<UnderScriptPluginChat>;
 }

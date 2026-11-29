@@ -12,6 +12,9 @@ const { window } = new JSDOM('<!doctype html><html><head></head><body></body></h
 globalThis.window = window;
 globalThis.document = window.document;
 globalThis.localStorage = window.localStorage;
+['Element', 'HTMLElement', 'Node', 'navigator', 'MutationObserver', 'getComputedStyle'].forEach((key) => {
+  globalThis[key] ??= window[key];
+});
 globalThis.$ = jQuery(window);
 globalThis.GM_info = {
   script: { version: '0.0.0-test' },

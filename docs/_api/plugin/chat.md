@@ -49,6 +49,9 @@ self: `User`
 friends: `User[]`
 : Your friends, as [users](#user). It follows your friends list, which refreshes every few seconds, and is empty until chat has connected
 
+commands: `object`
+: Add your own chat commands. See [plugin.chat.commands]({{ site.baseurl }}{% link _api/plugin/chat.commands.md %})
+
 ## Events
 Listeners get an [event object]({{ site.baseurl }}{% link _api/eventemitter.md %}#event-object) as `this`. Set `this.canceled = true` to cancel an event. It only does something when the event is cancelable (`this.cancelable`), which is the case for `preMessage`, `send` and `command`. Use a regular `function`.
 
@@ -74,7 +77,7 @@ send({ *channel*, *text*, *result* })
 : The player pressed Enter in a chat window. Cancel it to send nothing, or assign `text` to change what is sent. Fires before `command`, and not for `chat.send`. `result` is a [promise](#send-result) that says what became of the message.
 
 command({ *channel*, *command*, *text*, *output* })
-: The player sent a `/command`. Cancel it to stop it, or assign `output` to send that instead.
+: The player sent a `/command`. Cancel it to stop it, or assign `output` to send that instead. To add a command of your own, use [commands]({{ site.baseurl }}{% link _api/plugin/chat.commands.md %}).
 
 focus(*channel*), blur(*channel*)
 : The player clicked into or left a chat window's text box

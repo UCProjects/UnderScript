@@ -194,7 +194,7 @@ craft.dust satisfies number | undefined;
 // @ts-expect-error dust is read only
 craft.dust = 5;
 
-const { commands } = plain;
+const { commands } = plain.chat;
 commands.register({ command: 'roll' }).remove() satisfies boolean;
 commands.register({
   command: 'roll2',

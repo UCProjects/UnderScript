@@ -5,7 +5,7 @@ import { commandSetting } from 'src/utils/chatCommands';
 
 const setting = commandSetting('scroll');
 
-plugin.commands.register({
+plugin.chat.commands.register({
   command: 'scroll',
   enabled: () => !setting.value(),
   handler(command) {

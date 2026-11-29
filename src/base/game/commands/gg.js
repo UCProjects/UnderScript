@@ -9,7 +9,7 @@ eventManager.on('ChatDetected', function goodGame() {
   const list = ['good game', 'gg', 'Good Game', 'Good game'];
   const setting = commandSetting('gg');
 
-  plugin.commands.register({
+  plugin.chat.commands.register({
     command: 'gg',
     enabled: () => !setting.value() && onPage('Game'),
     handler(command) {

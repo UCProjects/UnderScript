@@ -18,7 +18,3 @@ type UnderScriptCommandHandle = {
 type UnderScriptCommands = {
   register(options: UnderScriptCommandOptions): UnderScriptCommandHandle;
 };
-
-interface UnderScriptPlugin {
-  readonly commands: Readonly<UnderScriptCommands>;
-}

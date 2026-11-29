@@ -1,6 +1,7 @@
 import wrap from 'src/utils/2.pokemon';
 import { registerModule } from 'src/utils/plugin';
 import chat from 'src/structures/chat/chat';
+import commands from './commands';
 
 type ChatEvent = keyof UnderScriptChatEvents;
 
@@ -12,7 +13,7 @@ type ChatListener<K extends ChatEvent> = (
 wrap(() => {
   const name = 'chat';
 
-  function mod(plugin: UnderScriptPlugin): Readonly<UnderScriptChat> {
+  function mod(plugin: UnderScriptPlugin): Readonly<UnderScriptPluginChat> {
     function log(error: unknown, event: string, args: unknown[]) {
       plugin.logger.error(`Chat event error (${event}):\n`, error, '\n', JSON.stringify({ args }));
     }
@@ -36,7 +37,8 @@ wrap(() => {
       return listener;
     }
 
-    const obj: UnderScriptChat = {
+    const obj: UnderScriptPluginChat = {
+      commands: commands(plugin),
       get connected() {
         return chat.connected;
       },

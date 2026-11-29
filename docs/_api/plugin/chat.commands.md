@@ -1,13 +1,12 @@
 ---
-title: plugin.commands
+title: plugin.chat.commands
 categories: plugin
-plugin: true
-property: true
+parent: plugin.chat
 ---
 Add chat commands, the `/name` messages players type in chat. They are listed in the chat suggestions under your plugin's name. Errors thrown by your `handler` or `enabled` are caught and written to your plugin's [logger]({{ site.baseurl }}{% link _api/plugin/logger.md %}).
 
 ## Syntax
-> plugin.commands.register(*options*);
+> plugin.chat.commands.register(*options*);
 
 ## Methods
 register(*options*)
@@ -36,7 +35,7 @@ handler: `function(command)`
 `command` has these:
 
 channel
-: The chat window the player typed in. See [plugin.chat]({{ site.baseurl }}{% link _api/plugin/chat.md %}#channel).
+: The chat window the player typed in. See [channel]({{ site.baseurl }}{% link _api/plugin/chat.md %}#channel).
 
 command
 : The name you registered, even when the player typed it with your plugin's name in front
@@ -63,7 +62,7 @@ When two plugins register the same name, both are listed with their owners. Pick
 const plugin = underscript.plugin('Dice');
 const setting = plugin.settings().add({ key: 'roll', name: 'Enable /roll', type: 'boolean', default: true });
 
-const roll = plugin.commands.register({
+const roll = plugin.chat.commands.register({
   command: 'roll',
   description: 'Rolls a die',
   usage: '<sides>',
@@ -75,7 +74,7 @@ const roll = plugin.commands.register({
 });
 
 // Reply on your own instead of sending what was typed
-plugin.commands.register({
+plugin.chat.commands.register({
   command: 'hello',
   handler(command) {
     this.canceled = true;
@@ -84,7 +83,7 @@ plugin.commands.register({
 });
 
 // Wait for something, then reply
-plugin.commands.register({
+plugin.chat.commands.register({
   command: 'ucp',
   description: 'Tells the room how much UCP you have',
   async handler(command) {

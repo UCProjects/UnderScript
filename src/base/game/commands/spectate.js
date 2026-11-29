@@ -11,7 +11,7 @@ const toast = new VarStore();
 
 const setting = commandSetting('spectate', { note: Translation.Command('spectate.note') });
 
-plugin.commands.register({
+plugin.chat.commands.register({
   command: 'spectate',
   usage: Translation.Command('spectate.usage'),
   enabled: () => !setting.value() && (onPage('Game') || onPage('Spectate')) && global('finish', { throws: false }) === false,
