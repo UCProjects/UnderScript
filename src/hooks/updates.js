@@ -20,6 +20,7 @@ import css from './updates.css';
 const CHECKING = 'underscript.update.checking'; // TODO: change to setting?
 const LAST = 'underscript.update.last'; // TODO: change to setting?
 const PREFIX = 'underscript.pending.';
+const RATE_LIMITED = 'underscript.update.ratelimited';
 
 let autoTimeout;
 let toast;
@@ -54,6 +55,16 @@ const tokenNotices = new Set();
 function tokenNotice(key) {
   if (tokenNotices.has(key)) return;
   tokenNotices.add(key);
+  showTokenNotice(key);
+}
+
+function rateLimitNotice(reset = Date.now() + HOUR) {
+  if (Date.now() < Number(localStorage.getItem(RATE_LIMITED))) return;
+  localStorage.setItem(RATE_LIMITED, reset);
+  showTokenNotice('update.ratelimit');
+}
+
+function showTokenNotice(key) {
   Toast({
     title: Translation.Toast('updater'),
     text: Translation.Toast(key),
@@ -67,7 +78,7 @@ function tokenNotice(key) {
   });
 }
 
-onRateLimited(() => tokenNotice('update.ratelimit'));
+onRateLimited(rateLimitNotice);
 onTokenRejected(() => tokenNotice('update.token.rejected'));
 
 const keys = {
@@ -188,6 +199,7 @@ function notify(text, addButton = false) {
 async function check(auto = true) {
   if (sessionStorage.getItem(CHECKING)) return;
   sessionStorage.setItem(CHECKING, true);
+  localStorage.setItem(LAST, Date.now());
 
   if (autoTimeout) {
     clearTimeout(autoTimeout);
@@ -223,7 +235,6 @@ async function check(auto = true) {
   const timeout = frequency.value() || HOUR;
   autoTimeout = setTimeout(check, timeout);
 
-  localStorage.setItem(LAST, Date.now());
   sessionStorage.removeItem(CHECKING);
 }
 

@@ -29,6 +29,11 @@ function isRateLimit({ response } = {}) {
   return `${response.headers?.['x-ratelimit-remaining']}` === '0';
 }
 
+function resetTime({ response } = {}) {
+  const seconds = Number(response?.headers?.['x-ratelimit-reset']);
+  return seconds > 0 ? seconds * 1000 : undefined;
+}
+
 function getToken(url) {
   return `${tokenSource(url) ?? ''}`.trim();
 }
@@ -45,7 +50,7 @@ async function anonymous(request, url, config) {
   try {
     return await request(url, config);
   } catch (error) {
-    if (isGithubApi(url) && isRateLimit(error)) rateLimitListener();
+    if (isGithubApi(url) && isRateLimit(error)) rateLimitListener(resetTime(error));
     throw error;
   }
 }

@@ -109,6 +109,22 @@ describe('authenticatedGet', () => {
     expect(reports).to.equal(1);
   });
 
+  it('reports when the request limit resets', async () => {
+    const resets = [];
+    onRateLimited((reset) => { resets.push(reset); });
+    const { request } = recorder(httpError(403, { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1700000000' }));
+    await authenticatedGet(request, API).catch(() => undefined);
+    expect(resets).to.deep.equal([1700000000000]);
+  });
+
+  it('reports no reset time when the header is missing', async () => {
+    const resets = [];
+    onRateLimited((reset) => { resets.push(reset); });
+    const { request } = recorder(httpError(429, { 'x-ratelimit-remaining': '0' }));
+    await authenticatedGet(request, API).catch(() => undefined);
+    expect(resets).to.deep.equal([undefined]);
+  });
+
   it('does not report a 403 that is not the request limit', async () => {
     let reports = 0;
     onRateLimited(() => { reports += 1; });
