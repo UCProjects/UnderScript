@@ -130,6 +130,7 @@ export default function TabManager() {
       } else if (typeof value?.render === 'function') {
         nested = true;
         value = value.render(true);
+        if (!value.querySelector(':scope > .tabButton')) value = '';
       }
       content.classList.toggle('nested', nested && tab.fold);
 

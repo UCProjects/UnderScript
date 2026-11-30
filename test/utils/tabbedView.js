@@ -266,3 +266,32 @@ describe('tabbedView arrow tooltips', () => {
     expect(calls).to.deep.equal(['mouseenter:next 1/3']);
   });
 });
+
+describe('tabbedView nested views', () => {
+  function attached(view) {
+    return Array.from(view.querySelectorAll(':scope > .tabLabel')).map((label) => label.textContent);
+  }
+
+  it('hides a nested view with nothing to show', () => {
+    const outer = tabManager();
+    const inner = tabManager();
+    const leaf = tabManager();
+    leaf.addTab('empty', () => '');
+    inner.addTab('plugin', leaf);
+    outer.addTab('main', '<p>main</p>');
+    outer.addTab('Plugins', inner, { fold: true });
+    expect(attached(outer.render(true))).to.deep.equal(['main']);
+  });
+
+  it('shows a nested view once it has content', () => {
+    const outer = tabManager();
+    const inner = tabManager();
+    const tab = inner.addTab('plugin', '');
+    outer.addTab('main', '<p>main</p>');
+    const plugins = outer.addTab('Plugins', inner, { fold: true });
+    outer.render(true);
+    tab.setContent('<p>setting</p>');
+    plugins.refresh();
+    expect(attached(outer.render(true))).to.deep.equal(['main', 'Plugins']);
+  });
+});
