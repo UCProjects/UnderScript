@@ -1,6 +1,6 @@
 # UnderScript Changelog
 
-## Unreleased
+## Version 0.66.0 (2026-11-29)
 ### Features
 1. Claiming a quest no longer reloads the Quests page
 1. Smart Disenchant now lists every card you can disenchant, so you can choose exactly which cards and copies to disenchant
