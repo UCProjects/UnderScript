@@ -11,7 +11,7 @@ onPage('Game', () => {
     $(document).off('keyup');
   });
   function canSurrender() {
-    return game.turn >= 5 && game.type !== 'STORY';
+    return game.type === 'STORY' || game.turn >= 5;
   }
   // Add the "surrender" menu button
   menu.addButton({
