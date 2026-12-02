@@ -9,6 +9,24 @@
     .simpletoast-footer {
       text-align: end;
     }
+
+    .simpletoast-button:where(:not(.underscript-icon-button)) {
+      background-color: transparent;
+      border: 1px solid #FFF;
+      border-radius: 0;
+      display: block;
+      font-family: DTM-Mono, monospace;
+      font-size: 14px;
+      height: auto;
+      margin: 5px auto;
+      max-width: 80%;
+      min-width: 160px;
+      text-transform: capitalize;
+
+      &:hover {
+        opacity: 0.6;
+      }
+    }
   }
 
   .underscript-toast-error {
@@ -64,24 +82,6 @@
 
       > div {
         margin: 10px auto;
-      }
-    }
-
-    button {
-      background-color: transparent;
-      border: 1px solid #FFF;
-      border-radius: 0;
-      display: block;
-      font-family: DTM-Mono, monospace;
-      font-size: 14px;
-      height: auto;
-      margin: 5px auto;
-      max-width: 80%;
-      min-width: 160px;
-      text-transform: capitalize;
-
-      &:hover {
-        opacity: 0.6;
       }
     }
   }

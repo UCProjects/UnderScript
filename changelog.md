@@ -2,6 +2,7 @@
 
 ## Unreleased
 1. Fixed the content of new skin, avatar, emote, bundle, pass and card toasts not being centered
+1. Toast buttons now share the same style
 
 ## Version 0.66.2 (2026-12-01)
 1. Fixed the surrender button being disabled for the whole game in story mode
