@@ -1,4 +1,5 @@
 import eventEmitter from 'src/utils/eventEmitter';
+import eventManager from 'src/utils/eventManager';
 import runQueue from 'src/utils/workQueue';
 import type { QueueRun } from 'src/utils/workQueue';
 import Item from 'src/structures/constants/item';
@@ -124,6 +125,14 @@ function isCancelable(name: 'bought' | 'opened', result: UnderScriptPacksBought 
   return (events.emit({ cancelable: true }, name, result as never) as UnderScriptEmitResult).canceled;
 }
 
+function isOpenedCanceled(result: UnderScriptPacksOpened): boolean {
+  const canceled = isCancelable('opened', result);
+  if (!result.count) return canceled;
+  const { count: opened, cards, late: isLate } = result;
+  const legacy = eventManager.emit({ cancelable: true, canceled }, 'openedPacks', { count: opened, cards, late: isLate }) as UnderScriptEmitResult;
+  return legacy.canceled;
+}
+
 export function checkBuy(amount: unknown, options: UnderScriptPacksBuyOptions = {}) {
   return { requested: count(amount), type: buyType(options.type), gold: options.gold !== false };
 }
@@ -162,7 +171,7 @@ function flushLate(): void {
     stopped: false,
     late: true,
   };
-  if (!isCancelable('opened', result)) display.opened(result);
+  if (!isOpenedCanceled(result)) display.opened(result);
 }
 
 function collectLate(type: UnderScriptOpenPackType, cards: UnderScriptPackCard[]): void {
@@ -206,7 +215,7 @@ async function open(amount: unknown, packType?: unknown): Promise<UnderScriptPac
     late: false,
     ...(outcome.error === undefined ? {} : { error: outcome.error }),
   };
-  if (!isCancelable('opened', result) && (result.count || result.error !== undefined)) display.opened(result);
+  if (!isOpenedCanceled(result) && (result.count || result.error !== undefined)) display.opened(result);
   return result;
 }
 

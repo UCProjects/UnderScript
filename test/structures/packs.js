@@ -281,6 +281,48 @@ describe('packs object', () => {
       await pending;
       expect(text()).to.not.include('Results');
     });
+
+    it('still announces openedPacks, which can cancel the result', async () => {
+      const legacy = [];
+      const listener = function cancel(data) {
+        legacy.push(data);
+        this.canceled = true;
+      };
+      eventManager.on('openedPacks', listener);
+      removers.push(() => eventManager.off('openedPacks', listener));
+      const pending = packs.open(1);
+      await sent(1);
+      await settleAll(() => cardsOf(card(1)));
+      const result = await pending;
+      expect(legacy).to.deep.equal([{ count: 1, cards: result.cards, late: false }]);
+      expect(text()).to.not.include('Results');
+    });
+
+    it('tells openedPacks when opened was already canceled', async () => {
+      const states = [];
+      const listener = function check() { states.push(this.canceled); };
+      listen('opened', function cancel() { this.canceled = true; });
+      eventManager.on('openedPacks', listener);
+      removers.push(() => eventManager.off('openedPacks', listener));
+      const pending = packs.open(1);
+      await sent(1);
+      await settleAll(() => cardsOf(card(1)));
+      await pending;
+      expect(states).to.deep.equal([true]);
+      expect(text()).to.not.include('Results');
+    });
+
+    it('does not announce openedPacks when nothing opened', async () => {
+      const legacy = [];
+      const listener = (data) => legacy.push(data);
+      eventManager.on('openedPacks', listener);
+      removers.push(() => eventManager.off('openedPacks', listener));
+      const pending = packs.open(1);
+      await sent(1);
+      await respond({ action: 'getError', message: 'No packs' });
+      await pending;
+      expect(legacy).to.deep.equal([]);
+    });
   });
 
   describe('late answers', () => {

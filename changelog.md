@@ -3,6 +3,7 @@
 ## Unreleased
 1. The GitHub request limit notice now only shows once until the limit resets, instead of on every page
 1. Leaving a page while it checks for updates no longer makes the next page check again
+1. Re-added `openedPacks` event (got lost in conversion)
 
 ## Version 0.66.0 (2026-11-29)
 ### Features
