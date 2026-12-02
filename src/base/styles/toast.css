@@ -49,9 +49,22 @@
   }
 
   .dismissable {
-    > span {
+    .simpletoast-title,
+    .simpletoast-body {
       display: block;
       text-align: center;
+    }
+
+    .simpletoast-body:has(a > div) {
+      white-space: normal;
+    }
+
+    .simpletoast-body a:has(> div) {
+      display: block;
+
+      > div {
+        margin: 10px auto;
+      }
     }
 
     button {

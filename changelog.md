@@ -1,5 +1,8 @@
 # UnderScript Changelog
 
+## Unreleased
+1. Fixed the content of new skin, avatar, emote, bundle, pass and card toasts not being centered
+
 ## Version 0.66.2 (2026-12-01)
 1. Fixed the surrender button being disabled for the whole game in story mode
 1. The GitHub request limit notice now only shows once until the limit resets, instead of on every page
