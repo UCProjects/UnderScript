@@ -1,6 +1,7 @@
 # UnderScript Changelog
 
-## Version 0.66.1 (2026-12-01)
+## Version 0.66.2 (2026-12-01)
+1. Fixed the surrender button being disabled for the whole game in story mode
 1. The GitHub request limit notice now only shows once until the limit resets, instead of on every page
 1. Leaving a page while it checks for updates no longer makes the next page check again
 1. Re-added `openedPacks` event (got lost in conversion)
