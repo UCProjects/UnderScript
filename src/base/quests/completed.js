@@ -22,6 +22,15 @@ wrap(() => {
     }
   }
 
+  function removeWhenClaimed(button, tbody) {
+    const observer = new MutationObserver(() => {
+      if (tbody.querySelector(questSelector)) return;
+      observer.disconnect();
+      button.remove();
+    });
+    observer.observe(tbody, { childList: true, subtree: true });
+  }
+
   eventManager.on(':preload:Quests', collectQuests);
   // style.add('progress::before { content: attr(value) " / " attr(max); float: right; color: white; }');
 
@@ -46,6 +55,7 @@ wrap(() => {
     table.classList.add('table', 'questTable');
     const tbody = document.createElement('tbody');
     table.append(tbody);
+    removeWhenClaimed(claimAll, tbody);
     block.append(claimAll, h3, table);
     return block;
   }
