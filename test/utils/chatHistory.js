@@ -120,6 +120,32 @@ describe('chat history', () => {
       expect(game(storage, '1').map(({ id }) => id)).to.deep.equal([1, 2, 9]);
     });
 
+    it('orders by message id, even when the game stamped its own messages later', () => {
+      const { storage, history } = setup();
+      storage.setItem('chat-public-room-1', JSON.stringify([message(3, { timestamp: 499000 })]));
+      history.add('1', message(5, { timestamp: 499500 }));
+      history.add('1', message(6, { timestamp: 499600 }));
+      history.restore();
+      expect(game(storage, '1').map(({ id }) => id)).to.deep.equal([3, 5, 6]);
+    });
+
+    it('leaves the timestamps of the game\'s own messages alone', () => {
+      const { storage, history } = setup();
+      storage.setItem('chat-public-room-1', JSON.stringify([message(3, { timestamp: 499000 })]));
+      history.add('1', message(5));
+      history.restore();
+      expect(game(storage, '1').map(({ timestamp }) => timestamp)).to.deep.equal([499000, 500000]);
+    });
+
+    it('leaves out messages older than the maximum age', () => {
+      const { storage, history } = setup({ maxAge: 1000 });
+      storage.setItem('chat-public-room-1', JSON.stringify([message(9, { timestamp: 100 })]));
+      history.add('1', message(1, { timestamp: 100 }));
+      history.add('1', message(2, { timestamp: 499500 }));
+      history.restore();
+      expect(game(storage, '1').map(({ id }) => id)).to.deep.equal([2]);
+    });
+
     it('keeps the limit', () => {
       const { storage, history } = setup({ limit: 2 });
       storage.setItem('chat-public-room-1', JSON.stringify([message(8), message(9)]));

@@ -10,6 +10,7 @@ type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'lengt
 type Options = {
   storage: Store;
   limit?: number;
+  maxAge?: number;
   delay?: number;
   now?: () => number;
   schedule?: (callback: () => void, delay: number) => unknown;
@@ -41,9 +42,17 @@ function parse(raw: string | null): Message[] {
   }
 }
 
+function byAge(a: Message, b: Message): number {
+  const first = Number(a.id);
+  const second = Number(b.id);
+  if (Number.isFinite(first) && Number.isFinite(second) && first !== second) return first - second;
+  return a.timestamp - b.timestamp;
+}
+
 export function createChatHistory({
   storage,
   limit = 50,
+  maxAge = 30 * 60 * 1000,
   delay = 1000,
   now = Date.now,
   schedule = setTimeout,
@@ -119,15 +128,15 @@ export function createChatHistory({
     restore() {
       flush();
       const stamp = now();
+      const recent = ({ timestamp }: Message) => stamp - timestamp <= maxAge;
       roomIds().forEach((room) => {
-        const ours = load(room);
+        const ours = load(room).filter(recent);
         if (!ours.length) return;
         const known = new Set(ours.map(({ id }) => id));
-        const theirs = parse(storage.getItem(`${GAME_PREFIX}${room}`)).filter(({ id }) => !known.has(id));
-        const merged = [...theirs, ...ours]
-          .sort((a, b) => a.timestamp - b.timestamp)
-          .slice(-limit)
-          .map((message) => ({ ...message, timestamp: stamp }));
+        const theirs = parse(storage.getItem(`${GAME_PREFIX}${room}`)).filter((message) => !known.has(message.id) && recent(message));
+        const merged = [...theirs, ...ours.map((message) => ({ ...message, timestamp: stamp }))]
+          .sort(byAge)
+          .slice(-limit);
         storage.setItem(`${GAME_PREFIX}${room}`, JSON.stringify(merged));
       });
     },
