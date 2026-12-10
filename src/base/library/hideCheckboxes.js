@@ -12,7 +12,7 @@ const setting = settings.register({
     const { key } = Translation.Setting('filter.trim.option');
     const array = getTranslationArray(key);
     return ['Always', 'Deck', 'Crafting', 'Never'].map(
-      (val, i) => [array[i], val],
+      (val, i) => [array[i] ?? val, val],
     );
   },
   page: 'Library',

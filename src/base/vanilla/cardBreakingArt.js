@@ -16,7 +16,7 @@ const setting = settings.register({
     const { key } = Translation.Setting('skins.breaking.option');
     const options = getTranslationArray(key);
     return [def, tran, dis].map((val, i) => [
-      options[i],
+      options[i] ?? val,
       val,
     ]);
   },

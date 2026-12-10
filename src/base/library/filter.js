@@ -62,7 +62,7 @@ const shiny = settings.register({
     const { key } = Translation.Setting('filter.shiny.option');
     const options = getTranslationArray(key);
     return ['Never', 'Deck', 'Crafting', 'Always'].map((val, i) => [
-      options[i],
+      options[i] ?? val,
       val,
     ]);
   },

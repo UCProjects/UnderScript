@@ -99,10 +99,10 @@ const frequency = settings.register({
   key: 'underscript.updates.frequency',
   data: () => {
     const tls = getTranslationArray(keys.frequency);
-    return [0, HOUR, DAY].map((val, i) => (tls ? [
-      tls[i],
+    return [0, HOUR, DAY].map((val, i) => [
+      tls[i] ?? val,
       val,
-    ] : val));
+    ]);
   },
   default: HOUR,
   type: 'select',
